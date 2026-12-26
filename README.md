@@ -2,7 +2,7 @@
 
 ESP32-C3、4 MB Flash、ESP-IDF 5.3.6、ILI9488 横屏 480 × 320。依次展示蓝吊鱼、小丑鱼、黄吊鱼、水母、绿吊鱼、斑马异型、斗鱼、飞角鱼、海龟、海马、金鱼、狮子鱼、蝶鱼，均为普通。每页一条，24 秒自转一圈。
 
-模型由 `tools/models.py` 生成。名称位图保存在 `main/fish/catalog.dat`，可在安装 Pillow 和微软雅黑的 Windows 上执行 `python tools/catalog.py` 重新生成。查看[13 种模型预览](build-host/catalog.png)。
+模型由 `tools/models.py` 生成。名称位图保存在 `main/fish/catalog.dat`，可在安装 Pillow 和微软雅黑的 Windows 上执行 `python tools/catalog.py` 重新生成。运行下方电脑预览脚本后，可在本地打开 `build-host/catalog.png` 查看全部 13 种模型。
 
 
 ## 操作
@@ -17,7 +17,7 @@ ESP32-C3、4 MB Flash、ESP-IDF 5.3.6、ILI9488 横屏 480 × 320。依次展示
 - 完成触摸校准后，向上划至少 80 像素并松开进入鱼缸。向下划退出，恢复之前的单鱼和角度。竖直位移需超过水平位移的 1.5 倍。
 - 13 只生物在 960×640 的黑色空间中独立游动。初始视窗为中央 480×320，屏幕外的生物继续游动。退出后暂停，再进入时保留位置。
 - 左右、前后倾斜可平移视窗，支持斜向移动。相对静置基准 4° 内停止，每轴 30° 时达到 240 像素/秒。断连时视窗停止，重新识别后保持静止 2 秒。上下方向相反时在 Showfish 菜单切换 SHOWFISH_INVERT_PITCH。
-- 电脑预览脚本测试 30 分钟模拟游动并输出[窗口](build-host/aquarium.png)和[完整鱼缸](build-host/aquarium-world.png)。实际帧率需从设备日志核实。
+- 电脑预览脚本测试 30 分钟模拟游动，并在本地 `build-host/` 目录生成视窗图 `aquarium.png` 和完整鱼缸图 `aquarium-world.png`。实际帧率需从设备日志核实。
 
 ## 接线与配置
 
